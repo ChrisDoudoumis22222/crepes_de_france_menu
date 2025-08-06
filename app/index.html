@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crepes de France</title>
+    <meta name="description" content="Delicious crepes and more, made fresh daily at Crepes de France in Nea Filadelfia, Greece." data-lang-en="Delicious crepes and more, made fresh daily at Crepes de France in Nea Filadelfia, Greece." data-lang-el="Νόστιμες κρέπες και πολλά άλλα, φτιαγμένα φρεσκάδα καθημερινά στο Crepes de France στη Νέα Φιλαδέλφεια, Ελλάδα.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables */
+        :root {
+            --primary-color: #FF7A00;
+            --secondary-color: #FFD700;
+            --background-color: #FFF9F5;
+            --text-color: #333333;
+            --overlay-color: rgba(0, 0, 0, 0.7);
+            --border-radius: 12px;
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: #FFFFFF;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            padding: 30px;
+        }
+
+        .logo {
+            max-width: 150px;
+            margin: 0 auto 20px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1rem;
+            color: #666666;
+            margin-bottom: 30px;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: var(--primary-color);
+            color: #FFFFFF;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .link:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .link i {
+            font-size: 1.2rem;
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #888888;
+        }
+
+        footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Popup Overlay */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--overlay-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 1000;
+        }
+
+        .popup-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .popup {
+            background: #FFFFFF;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .popup h2 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .popup p {
+            font-size: 1rem;
+            color: var(--text-color);
+            margin: 10px 0;
+        }
+
+        .popup .language-button, .popup .close-button {
+            background-color: var(--primary-color);
+            color: #FFFFFF;
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .popup .language-button:hover, .popup .close-button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Language Button Icons */
+        .flag-icon {
+            width: 24px;
+            height: 16px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Logo -->
+        <img src="https://s3.eu-central-1.amazonaws.com/w4ve/box/resized/shops/logo/@2x1707400613_283120@3x.png" alt="Crepes de France Logo" class="logo">
+        <!-- Title -->
+        <h1>Crepes de France</h1>
+        <!-- Description -->
+        <p id="main-description">
+            <span data-lang="en">Your favorite crepes in Nea Filadelfia!</span>
+            <span data-lang="el" style="display: none;">Οι αγαπημένες σας κρέπες στη Νέα Φιλαδέλφεια!</span>
+        </p>
+        <!-- Links -->
+        <div class="links">
+            <a href="https://showy-humorous-grapple.glitch.me/" class="link">
+              <i class="fas fa-utensils"></i>
+              <span data-lang="en">View Menu</span>
+              <span data-lang="el" style="display: none;">Δείτε το Μενού</span>
+            </a>
+
+            <a href="javascript:void(0);" class="link" onclick="showWiFiPopup()">
+                <i class="fas fa-wifi"></i>
+                <span data-lang="en">WiFi Details</span>
+                <span data-lang="el" style="display: none;">Λεπτομέρειες WiFi</span>
+            </a>
+            <a href="https://www.tiktok.com/@crepesdefrance_?_t=8s21ad21Ozu&_r=1" target="_blank" class="link">
+                <i class="fab fa-tiktok"></i>
+                <span data-lang="en">TikTok</span>
+                <span data-lang="el" style="display: none;">TikTok</span>
+            </a>
+            <a href="https://www.instagram.com/crepesdefrance_?igsh=MTFqamRvMjY2NHR3Yw%3D%3D" target="_blank" class="link">
+                <i class="fab fa-instagram"></i>
+                <span data-lang="en">Instagram</span>
+                <span data-lang="el" style="display: none;">Instagram</span>
+            </a>
+            <a href="https://www.facebook.com/crepesdf94/" target="_blank" class="link">
+                <i class="fab fa-facebook"></i>
+                <span data-lang="en">Facebook</span>
+                <span data-lang="el" style="display: none;">Facebook</span>
+            </a>
+        </div>
+        <!-- Footer -->
+        <footer>
+            <p id="footer-text">
+                <span data-lang="en">© 2024 Crepes de France. Made with ❤️ by <a href="https://www.instagram.com/_doudoumis_/">Chris</a>.</span>
+                <span data-lang="el" style="display: none;">© 2024 Crepes de France. Φτιαγμένο με ❤️ από τον <a href="https://www.instagram.com/_doudoumis_/">Chris</a>.</span>
+            </p>
+        </footer>
+    </div>
+
+    <!-- WiFi Popup -->
+    <div class="popup-overlay" id="wifi-popup">
+        <div class="popup">
+            <h2>
+                <span data-lang="en">WiFi Details</span>
+                <span data-lang="el" style="display: none;">Λεπτομέρειες WiFi</span>
+            </h2>
+            <p>
+                <strong data-lang="en">Network Name:</strong>
+                <strong data-lang="el" style="display: none;">Όνομα Δικτύου:</strong>
+                CREPES DE FRANCE
+            </p>
+            <p>
+                <strong data-lang="en">Password:</strong>
+                <strong data-lang="el" style="display: none;">Κωδικός:</strong>
+                11111111
+            </p>
+            <button class="language-button" onclick="closeWiFiPopup()">
+                <i class="fas fa-times"></i>
+                <span data-lang="en">Close</span>
+                <span data-lang="el" style="display: none;">Κλείσιμο</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Language Selection Popup -->
+    <div class="popup-overlay" id="language-popup">
+        <div class="popup">
+            <h2>
+                <span data-lang="en">Select Your Language</span>
+                <span data-lang="el" style="display: none;">Επιλέξτε τη Γλώσσα σας</span>
+            </h2>
+            <p>
+                <span data-lang="en">Please choose your preferred language:</span>
+                <span data-lang="el" style="display: none;">Παρακαλώ επιλέξτε τη προτιμώμενη γλώσσα:</span>
+            </p>
+            <div>
+                <button class="language-button" onclick="selectLanguage('en')">
+                    <img src="https://flagcdn.com/w20/gb.png" alt="English Flag" class="flag-icon">
+                    <span>English</span>
+                </button>
+                <button class="language-button" onclick="selectLanguage('el')">
+                    <img src="https://flagcdn.com/w20/gr.png" alt="Greek Flag" class="flag-icon">
+                    <span>Ελληνικά</span>
+                </button>
+                <!-- Add more languages as needed -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Function to show WiFi Popup
+        function showWiFiPopup() {
+            document.getElementById('wifi-popup').classList.add('active');
+        }
+
+        // Function to close WiFi Popup
+        function closeWiFiPopup() {
+            document.getElementById('wifi-popup').classList.remove('active');
+        }
+
+        // Function to set a cookie
+        function setCookie(name, value, days) {
+            const d = new Date();
+            d.setTime(d.getTime() + (days*24*60*60*1000));
+            const expires = "expires="+ d.toUTCString();
+            document.cookie = name + "=" + value + ";" + expires + ";path=/";
+        }
+
+        // Function to get a cookie
+        function getCookie(name) {
+            const cname = name + "=";
+            const decodedCookie = decodeURIComponent(document.cookie);
+            const ca = decodedCookie.split(';');
+            for(let i = 0; i < ca.length; i++) {
+                let c = ca[i].trim();
+                if (c.indexOf(cname) === 0) {
+                    return c.substring(cname.length, c.length);
+                }
+            }
+            return "";
+        }
+
+        // Function to check if language is set
+        function checkLanguage() {
+            const language = getCookie("preferredLanguage");
+            if (!language) {
+                // Show language selection popup
+                document.getElementById('language-popup').classList.add('active');
+            } else {
+                applyLanguage(language);
+            }
+        }
+
+        // Function to handle language selection
+        function selectLanguage(lang) {
+            setCookie("preferredLanguage", lang, 365); // Set cookie for 1 year
+            document.getElementById('language-popup').classList.remove('active');
+            applyLanguage(lang);
+        }
+
+        // Function to apply selected language
+        function applyLanguage(lang) {
+            // Update the lang attribute of the html tag
+            document.documentElement.lang = lang;
+
+            // Get all elements with data-lang attributes
+            const langElements = document.querySelectorAll('[data-lang]');
+            langElements.forEach(el => {
+                if (el.getAttribute('data-lang') === lang) {
+                    el.style.display = '';
+                } else {
+                    el.style.display = 'none';
+                }
+            });
+        }
+
+        // Run checkLanguage on page load
+        window.onload = function() {
+            checkLanguage();
+        };
+    </script>
+</body>
+</html>
